@@ -9,3 +9,4 @@ All notable changes to this project are documented here. The format follows
 ### Added
 
 - Initial package scaffold from the `everything-laravel-rust` template.
+- `Dimension`, `UnitCode`, `Factor`, `Unit`, `Quantity`, `UnitRegistry`, and `Rounding` with exact rational conversion, explicit rounding, and dimension checks.
