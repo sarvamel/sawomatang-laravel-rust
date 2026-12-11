@@ -1,7 +1,7 @@
 # sawomatang-laravel
 
 `sawomatang-laravel` menyediakan satuan, dimensi, dan faktor konversi untuk package
-Laravel for Rust di backend kafe `kedondongmasam`.
+Laravel for Rust.
 
 Provider `SawoMatangServiceProvider` mendaftarkan migrasi kosong. Daftarkan provider
 di aplikasi:
