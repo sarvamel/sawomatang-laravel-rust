@@ -8,7 +8,7 @@ use laravel::model;
 laravel::db::migrations!(fn test_migrations = "tests/database/migrations");
 use laravel::time::Timestamp;
 
-use sawomatang_laravel::SawoMatangServiceProvider;
+use sawomatang_laravel::SawomatangServiceProvider;
 
 /// A minimal authenticated subject for package tests.
 #[laravel::model::model]
@@ -30,7 +30,7 @@ pub fn configure() -> ApplicationBuilder {
     let builder = Application::configure()
         .for_testing(env!("CARGO_MANIFEST_DIR"))
         .with_providers(|providers| {
-            providers.add(SawoMatangServiceProvider);
+            providers.add(SawomatangServiceProvider);
         })
         .with_migrations(test_migrations())
         .with_auth(|auth, _| {
