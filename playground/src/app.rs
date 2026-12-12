@@ -1,12 +1,12 @@
 use laravel::Application;
 use laravel::foundation::ApplicationBuilder;
 
-use sawomatang_laravel::SawoMatangServiceProvider;
+use sawomatang_laravel::SawomatangServiceProvider;
 
 pub(crate) fn configure() -> ApplicationBuilder {
     Application::configure()
         .with_providers(|providers| {
-            providers.add(SawoMatangServiceProvider);
+            providers.add(SawomatangServiceProvider);
         })
         .with_routing(|routing, _| {
             routing.web(|route| {

@@ -1,16 +1,16 @@
 //! Units, dimensions, and conversion factors for [Laravel for Rust](https://crates.io/crates/laravel-rust).
 //!
-//! The package keeps a Laravel for Rust [`SawoMatangServiceProvider`] and adds
+//! The package keeps a Laravel for Rust [`SawomatangServiceProvider`] and adds
 //! framework-independent unit primitives. Quantities are integer amounts with a
 //! unit code; conversion uses exact rational factors and rounds once at the end.
 //!
 //! ```no_run
 //! use laravel::Application;
-//! use sawomatang_laravel::SawoMatangServiceProvider;
+//! use sawomatang_laravel::SawomatangServiceProvider;
 //!
 //! let _app = Application::configure()
 //!     .with_providers(|providers| {
-//!         providers.add(SawoMatangServiceProvider);
+//!         providers.add(SawomatangServiceProvider);
 //!     })
 //!     .create();
 //! ```
@@ -39,7 +39,7 @@ mod unit_code;
 pub use dimension::Dimension;
 pub use error::{SawoError, SawoResult};
 pub use factor::{Factor, Rounding};
-pub use provider::SawoMatangServiceProvider;
+pub use provider::SawomatangServiceProvider;
 pub use quantity::Quantity;
 pub use registry::UnitRegistry;
 pub use unit::Unit;

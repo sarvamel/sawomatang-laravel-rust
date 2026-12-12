@@ -3,7 +3,7 @@
 Package Laravel for Rust untuk satuan, dimensi, dan konversi.
 
 - Crate: `sawomatang-laravel`
-- Provider: `SawoMatangServiceProvider`
+- Provider: `SawomatangServiceProvider`
 - Target: Rust 1.99, edition 2024, `laravel-rust` 0.3.0
 
 ## Tipe
