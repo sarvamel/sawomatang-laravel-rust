@@ -51,9 +51,11 @@ menolak dimensi yang berbeda. Semua pembulatan eksplisit; tidak ada `f64`.
 
 ## Instalasi
 
-Selama package belum dipublikasikan, gunakan path dependency ke direktori sibling:
+Crate tersedia di crates.io:
 
 ```toml
 [dependencies]
-sawomatang-laravel = { path = "../sawomatang-laravel-rust" }
+sawomatang-laravel = "0.1"
 ```
+
+Daftarkan `SawomatangServiceProvider` seperti di `docs/installation.md`.
