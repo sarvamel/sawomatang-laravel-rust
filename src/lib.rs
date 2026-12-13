@@ -130,6 +130,96 @@ mod tests {
     }
 
     #[test]
+    fn conversion_honours_each_rounding_mode() {
+        let registry = UnitRegistry::standard();
+        let half = Quantity::new(500, code("mg"));
+
+        assert_eq!(
+            half.convert_to(&registry, &code("g"), Rounding::HalfUp)
+                .unwrap()
+                .amount(),
+            1
+        );
+        assert_eq!(
+            half.convert_to(&registry, &code("g"), Rounding::HalfEven)
+                .unwrap()
+                .amount(),
+            0
+        );
+        assert_eq!(
+            half.convert_to(&registry, &code("g"), Rounding::Down).unwrap().amount(),
+            0
+        );
+        assert_eq!(
+            half.convert_to(&registry, &code("g"), Rounding::Up).unwrap().amount(),
+            1
+        );
+
+        let one_and_a_half = Quantity::new(1_500, code("mg"));
+
+        assert_eq!(
+            one_and_a_half
+                .convert_to(&registry, &code("g"), Rounding::HalfEven)
+                .unwrap()
+                .amount(),
+            2
+        );
+        assert_eq!(
+            one_and_a_half
+                .convert_to(&registry, &code("g"), Rounding::Down)
+                .unwrap()
+                .amount(),
+            1
+        );
+
+        let negative = Quantity::new(-500, code("mg"));
+
+        assert_eq!(
+            negative
+                .convert_to(&registry, &code("g"), Rounding::Up)
+                .unwrap()
+                .amount(),
+            -1
+        );
+        assert_eq!(
+            negative
+                .convert_to(&registry, &code("g"), Rounding::Down)
+                .unwrap()
+                .amount(),
+            0
+        );
+    }
+
+    #[test]
+    fn conversion_rejects_overflow() {
+        let registry = UnitRegistry::standard();
+        let error = Quantity::new(i64::MAX, code("kg"))
+            .convert_to(&registry, &code("mg"), Rounding::HalfUp)
+            .unwrap_err();
+
+        assert!(matches!(error, SawoError::Overflow));
+    }
+
+    #[test]
+    fn scaling_rejects_overflow() {
+        let error = Quantity::new(i64::MAX, code("g"))
+            .scale(Factor::new(1_000, 1).unwrap(), Rounding::Down)
+            .unwrap_err();
+
+        assert!(matches!(error, SawoError::Overflow));
+    }
+
+    #[test]
+    fn unknown_units_are_rejected() {
+        let registry = UnitRegistry::standard();
+        let error = Quantity::new(1, code("kg"))
+            .convert_to(&registry, &code("xyz"), Rounding::HalfUp)
+            .unwrap_err();
+
+        assert!(matches!(error, SawoError::UnknownUnit { .. }));
+    }
+
+    #[test]
     fn to_base_uses_the_dimension_base_unit() {
         let registry = UnitRegistry::standard();
         let quantity = Quantity::new(2, code("kg"));
