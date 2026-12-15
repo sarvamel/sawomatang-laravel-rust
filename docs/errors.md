@@ -4,7 +4,7 @@ Every fallible unit operation returns `Result<T, SawoError>`. `SawoError` implem
 `std::error::Error` through `thiserror` and derives `Clone` and `Debug`; it does not implement
 `PartialEq` (`src/error.rs:4-6`).
 
-Package `sawomatang-laravel` `0.1.1`, commit `61f324b`.
+Package `sawomatang-laravel` `0.1.8`, commit `61f324b`.
 
 ## Error shape
 
@@ -93,7 +93,7 @@ The message names only the length rule. The character rule is enforced in
 
 | Item | Value |
 | --- | --- |
-| Cause | Defined in the enum, but no operation returns it at `0.1.1`. |
+| Cause | Defined in the enum, but no operation returns it at `0.1.8`. |
 | Retryable | — |
 | Recovery | Match it for exhaustiveness; do not expect it. |
 | Message | `a scale factor needs a positive numerator and denominator, found {numerator}/{denominator}` |
@@ -106,7 +106,7 @@ version.
 
 | Item | Value |
 | --- | --- |
-| Cause | Defined in the enum, but no operation returns it at `0.1.1`. |
+| Cause | Defined in the enum, but no operation returns it at `0.1.8`. |
 | Retryable | — |
 | Recovery | Match it for exhaustiveness; do not expect it. |
 | Message | `quantity must be zero or more, found {amount}` |

@@ -3,7 +3,7 @@
 The package is a conversion library inside a Laravel for Rust package shell. The conversion
 modules do not import the framework; the provider is the only framework-facing file.
 
-Package `sawomatang-laravel` `0.1.1`, commit `61f324b`.
+Package `sawomatang-laravel` `0.1.8`, commit `61f324b`.
 
 ## Module layout
 

@@ -4,7 +4,7 @@
 converts it with exact rational factors. It is a Laravel for Rust package whose conversion
 types do not depend on the framework.
 
-Package `sawomatang-laravel` `0.1.1`, commit `61f324b`, Rust `1.99`, analyzed `2026-12-14`.
+Package `sawomatang-laravel` `0.1.8`, commit `61f324b`, Rust `1.99`, analyzed `2026-12-14`.
 
 ## Who this is for
 
