@@ -1,6 +1,6 @@
 # Compatibility
 
-Package `sawomatang-laravel` `0.1.1`, commit `61f324b`, analyzed `2026-12-14`.
+Package `sawomatang-laravel` `0.1.8`, commit `61f324b`, analyzed `2026-12-14`.
 
 ## Supported versions
 
@@ -44,16 +44,15 @@ package is part of the `laravel-rust` ecosystem and its test harness boots an ap
 
 ## Deprecations
 
-None at `0.1.1`. The changelog records only `0.1.0`; the `0.1.1` manifest version has no
-matching changelog entry. Treat the source and this documentation as the `0.1.1` contract and
-check `CHANGELOG.md` for the next release.
+None at `0.1.8`. `CHANGELOG.md` records `0.1.8`, `0.1.2`, and `0.1.0`. Treat the source and
+this documentation as the `0.1.8` contract.
 
 ## Migrations between versions
 
 ### `0.1.0` to `0.1.1`
 
 No public API change is documented in the repository. The type and method list in
-[Usage](usage.md) matches `Cargo.toml` version `0.1.1` and the source at commit `61f324b`.
+[Usage](usage.md) matches `Cargo.toml` version `0.1.8` and the source at commit `61f324b`.
 
 ## Sources
 

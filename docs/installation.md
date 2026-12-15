@@ -3,7 +3,7 @@
 This page adds `sawomatang-laravel` to a Laravel for Rust application and proves the package
 boots.
 
-Package `sawomatang-laravel` `0.1.1`, commit `61f324b`, Rust `1.99`.
+Package `sawomatang-laravel` `0.1.8`, commit `61f324b`, Rust `1.99`.
 
 ## Before you start
 
@@ -66,7 +66,7 @@ cargo test -p sawomatang-laravel --all-targets --features sqlite
 cargo test -p sawomatang-laravel --doc --features sqlite
 ```
 
-Expected: the unit tests and the two doctests in `src/lib.rs` pass. On `0.1.1` at commit
+Expected: the unit tests and the two doctests in `src/lib.rs` pass. On `0.1.8` at commit
 `61f324b` the first command reports 13 unit tests and 1 integration test, and the second
 reports 2 doctests.
 

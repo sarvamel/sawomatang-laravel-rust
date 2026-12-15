@@ -8,9 +8,9 @@ name is `sawomatang-laravel`; the library name is `sawomatang_laravel`.
 
 | Field | Value |
 | --- | --- |
-| Version | `0.1.1` (`Cargo.toml:3`) |
+| Version | `0.1.8` (`Cargo.toml:3`) |
 | Runtime | Rust 1.99 or newer, edition 2024 (`Cargo.toml:4-5`) |
-| Maintenance | Unknown; the repository states no policy. Latest release is `0.1.1`. |
+| Maintenance | Unknown; the repository states no policy. Latest release is `0.1.8`. |
 | License | MIT (`Cargo.toml:7`, `LICENSE.md:1`) |
 
 ## What it is
@@ -245,7 +245,7 @@ Verification: the assertions pass; duplicate registration is tested at `src/lib.
 ### Register the service provider
 
 The provider registers the package migration directory and calls framework discovery.
-There are no package tables at `0.1.1`, so registration changes no schema.
+There are no package tables at `0.1.8`, so registration changes no schema.
 
 ```rust
 use laravel::Application;
@@ -327,8 +327,8 @@ every variant. There is no HTTP status mapping in the crate (`src/error.rs:4-69`
 | `DimensionMismatch { from, to }` | A conversion targets a different dimension | no | Convert to a unit of the same dimension |
 | `UnitMismatch { left, right }` | `add` or `sub` receives a different unit code | no | Convert one side first, then operate |
 | `InvalidFactor { numerator, denominator }` | A factor part is zero or negative | no | Pass positive `i64` values |
-| `InvalidScale { numerator, denominator }` | Defined in the enum but not returned by any operation at `0.1.1` | — | Match it for exhaustiveness; do not expect it |
-| `NegativeQuantity { amount }` | Defined in the enum but not returned by any operation at `0.1.1` | — | Match it for exhaustiveness; do not expect it |
+| `InvalidScale { numerator, denominator }` | Defined in the enum but not returned by any operation at `0.1.8` | — | Match it for exhaustiveness; do not expect it |
+| `NegativeQuantity { amount }` | Defined in the enum but not returned by any operation at `0.1.8` | — | Match it for exhaustiveness; do not expect it |
 | `Overflow` | An `i128` intermediate or the `i64` result does not fit | no | Use smaller amounts or factors |
 | `Database(laravel::Error)` | A framework error converted with `From<laravel::Error>` | depends on the framework error | Handle the wrapped framework error |
 
@@ -348,7 +348,7 @@ diagnostic text, not a stable machine contract.
 - The standard registry has twelve units in five dimensions (`src/registry.rs:20-44`).
 - The crate holds no state between calls; a `UnitRegistry` is an in-memory `Vec<Unit>` and
   is not persisted (`src/registry.rs:7-10`).
-- The package migration directory is empty at `0.1.1`; no table is created
+- The package migration directory is empty at `0.1.8`; no table is created
   (`database/migrations/.gitkeep`).
 
 ## Compatibility
